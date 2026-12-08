@@ -1,0 +1,10 @@
+
+name: EpicMMOCore
+version: 1.0.0
+main: com.epicmmocore.EpicMMOCore
+api-version: '1.21'
+author: EpicMMOCore
+description: MMOCore stamina integration for Epic Fight
+
+depend:
+  - MMOCore
