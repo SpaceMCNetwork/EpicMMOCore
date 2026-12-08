@@ -1,0 +1,26 @@
+
+# EpicMMOCore Configuration
+
+integration:
+  mmocore: true
+  epic-fight: true
+
+consumption:
+  attacks: false
+  dodge: true
+  guard: true
+  skills: true
+
+costs:
+  attacks: 5.0
+  dodge: 15.0
+  guard: 2.0
+  skills: 10.0
+
+stamina:
+  source: MMOCore
+  disable-epicfight-regeneration: true
+  synchronize-display: true
+
+settings:
+  debug: false
