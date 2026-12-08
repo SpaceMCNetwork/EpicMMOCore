@@ -1,23 +1,42 @@
+
 package com.epicmmocore;
 
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.ModList;
+import org.bukkit.plugin.java.JavaPlugin;
 
-@Mod(EpicMMOCore.MOD_ID)
-public class EpicMMOCore {
+import com.epicmmocore.config.ConfigManager;
 
-    public static final String MOD_ID = "epicmmocore";
+public class EpicMMOCore extends JavaPlugin {
 
-    public EpicMMOCore() {
+    private static EpicMMOCore instance;
 
-        System.out.println("[EpicMMOCore] Initializing...");
+    @Override
+    public void onEnable() {
 
-        if (ModList.get().isLoaded("epicfight")) {
-            System.out.println("[EpicMMOCore] Epic Fight detected.");
-        } else {
-            System.out.println("[EpicMMOCore] Epic Fight not detected.");
+        instance = this;
+
+        getLogger().info("Initializing EpicMMOCore...");
+
+        if (getServer().getPluginManager()
+                .getPlugin("MMOCore") == null) {
+
+            getLogger().severe("MMOCore was not found!");
+            getServer().getPluginManager()
+                    .disablePlugin(this);
+            return;
         }
 
-        System.out.println("[EpicMMOCore] Initialization complete.");
+        ConfigManager.load(getDataFolder());
+
+        getLogger().info("MMOCore detected!");
+        getLogger().info("EpicMMOCore enabled!");
+    }
+
+    @Override
+    public void onDisable() {
+        getLogger().info("EpicMMOCore disabled.");
+    }
+
+    public static EpicMMOCore getInstance() {
+        return instance;
     }
 }
